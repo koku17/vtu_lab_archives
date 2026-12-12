@@ -3,8 +3,10 @@ import math
 
 
 def assignments(vars):
+    val = []
     for vals in product([True, False], repeat=len(vars)):
-        dict(zip(vars, vals))
+        val.append(dict(zip(vars, vals)))
+    return val
 
 
 def P_B(b):
@@ -57,18 +59,19 @@ def marginal(var, evidence={}):
             total_true += p
     if total == 0:
         return None
+
     return total_true / total
 
 
 print(
     "P(S) =",
     round(marginal("S"), 4),
-    "P(S | B=T) =",
+    "\nP(S | B = T) =",
     round(marginal("S", {"B": True}), 4),
-    "P(S | A=T) =",
+    "\nP(S | A = T) =",
     round(marginal("S", {"A": True}), 4),
-    "P(R | S=T) =",
+    "\nP(R | S = T) =",
     round(marginal("R", {"S": True}), 4),
-    "P(B | S=T) =",
+    "\nP(B | S = T) =",
     round(marginal("B", {"S": True}), 4),
 )

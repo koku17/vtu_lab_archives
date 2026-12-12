@@ -1,0 +1,22 @@
+\documentclass{article}
+
+\usepackage[margin=.25in]{geometry}
+\usepackage{svg}
+\usepackage{minted}
+\usepackage{float}
+\usepackage{fontspec}
+
+\setmonofont{FantasqueSansM Nerd Font}
+
+% presets
+
+\begin{document}
+	\inputminted{text}{7.out}
+	\vspace{1em}
+	\begin{figure}[H]
+		\centering
+		\includesvg[scale=1]{Lab7.svg}
+	\end{figure}
+	\vspace{1em}
+	\inputminted{text}{8.out}
+\end{document}
